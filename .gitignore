@@ -1,0 +1,17 @@
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editors
+.vscode/
+.idea/
+
+# Node
+node_modules/
+
+# Build output; attached to each GitHub release instead.
+main.js
+
+# Local instructions for Claude Code; not part of the plugin.
+CLAUDE.md

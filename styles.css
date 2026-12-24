@@ -1,0 +1,379 @@
+/* Wanderer's Map
+   ==========================================================================
+   A parchment map of the vault. Everything is drawn from the --wm-*
+   variables, so a theme can restyle the map by setting them:
+
+     --wm-parchment   the paper
+     --wm-ink         walls, labels, footsteps
+     --wm-ink-faint   inner walls, notes, flourishes
+     --wm-mark        the ribbon that says where you are
+     --wm-font        lettering
+
+   Hooks for themes:
+     .wm-view.is-revealed / .is-revealing / .is-folding
+     .wm-room, .wm-note, .wm-print, .wm-ribbon, .wm-compass
+   ========================================================================== */
+
+body {
+  --wm-parchment: color-mix(in srgb, var(--background-primary) 70%, #d9bf86);
+  --wm-parchment-deep: color-mix(in srgb, var(--wm-parchment) 88%, #6b4a22);
+  --wm-ink: color-mix(in srgb, var(--text-normal) 68%, #5b3a1c);
+  --wm-ink-faint: color-mix(in srgb, var(--wm-ink) 50%, transparent);
+  --wm-mark: color-mix(in srgb, var(--text-normal) 30%, #8a2d24);
+  --wm-font: var(--font-text);
+}
+
+/* --- The parchment -------------------------------------------------------- */
+
+.wm-view {
+  position: relative;
+  padding: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 18% 22%, var(--wm-parchment-deep) 0, transparent 38%),
+    radial-gradient(ellipse at 82% 78%, var(--wm-parchment-deep) 0, transparent 42%),
+    radial-gradient(ellipse at 50% 50%, transparent 55%, var(--wm-parchment-deep) 100%),
+    var(--wm-parchment);
+  color: var(--wm-ink);
+  font-family: var(--wm-font);
+}
+
+.wm-stage {
+  position: absolute;
+  inset: 0;
+}
+
+.wm-map {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+.wm-map.is-dragging {
+  cursor: grabbing;
+}
+
+/* --- The gate: blank until the words are spoken ---------------------------- */
+
+.wm-gate {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+}
+
+.wm-view.is-revealed .wm-gate {
+  display: none;
+}
+
+.wm-gate-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  width: min(26rem, 100%);
+  text-align: center;
+}
+
+.wm-gate-line {
+  font-size: 1.15rem;
+  font-style: italic;
+  color: var(--wm-ink-faint);
+}
+
+.wm-gate-reply {
+  min-height: 1.4em;
+  font-size: var(--font-ui-small);
+  font-style: italic;
+  color: var(--wm-ink);
+}
+
+input.wm-words {
+  width: 100%;
+  padding: 0.4rem 0.2rem;
+  border: none;
+  border-bottom: 1px solid var(--wm-ink-faint);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  font-family: var(--wm-font);
+  font-size: 1rem;
+  font-style: italic;
+  text-align: center;
+  color: var(--wm-ink);
+}
+
+input.wm-words:focus {
+  border-bottom-color: var(--wm-ink);
+  box-shadow: none;
+}
+
+input.wm-words::placeholder {
+  color: var(--wm-ink-faint);
+}
+
+input.wm-words.wm-wrong {
+  animation: wm-shake 360ms ease-in-out;
+}
+
+@keyframes wm-shake {
+  20%, 60% { translate: -5px 0; }
+  40%, 80% { translate: 5px 0; }
+}
+
+/* --- The bar: closing words and zoom ------------------------------------- */
+
+.wm-bar {
+  position: absolute;
+  inset: auto 0.75rem 0.75rem auto;
+  display: none;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.25rem 0.4rem;
+  border: 1px solid var(--wm-ink-faint);
+  border-radius: var(--radius-m);
+  background: color-mix(in srgb, var(--wm-parchment) 85%, transparent);
+}
+
+.wm-view.is-revealed .wm-bar {
+  display: flex;
+}
+
+.wm-bar input.wm-words {
+  width: 15rem;
+  margin-inline-end: 0.4rem;
+  font-size: var(--font-ui-small);
+  text-align: start;
+}
+
+.wm-bar input.wm-words.wm-hidden {
+  display: none;
+}
+
+.wm-tool {
+  color: var(--wm-ink);
+}
+
+/* --- Rooms, corridors, notes -------------------------------------------- */
+
+.wm-wall {
+  fill: var(--wm-parchment);
+  stroke: var(--wm-ink);
+  stroke-width: 1.6;
+}
+
+.wm-wall-inner {
+  fill: none;
+  stroke: var(--wm-ink-faint);
+  stroke-width: 0.6;
+}
+
+.wm-room-label {
+  fill: var(--wm-ink);
+  font-size: 12px;
+  font-style: italic;
+  letter-spacing: 0.04em;
+}
+
+.wm-corridors-ink polyline {
+  fill: none;
+  stroke: var(--wm-ink);
+  stroke-width: 22;
+  stroke-linejoin: miter;
+}
+
+.wm-corridors-paper polyline {
+  fill: none;
+  stroke: var(--wm-parchment);
+  stroke-width: 19.2;
+  stroke-linejoin: miter;
+}
+
+.wm-note {
+  fill: var(--wm-ink-faint);
+  cursor: pointer;
+  transition: fill 120ms ease;
+}
+
+.wm-note:hover {
+  fill: var(--wm-ink);
+  stroke: var(--wm-ink);
+  stroke-width: 2.5;
+}
+
+.wm-empty {
+  fill: var(--wm-ink-faint);
+  font-size: 16px;
+  font-style: italic;
+}
+
+/* --- Title and compass ----------------------------------------------------- */
+
+.wm-title-main {
+  fill: var(--wm-ink);
+  font-size: 30px;
+  font-style: italic;
+  font-weight: var(--font-bold);
+  letter-spacing: 0.02em;
+}
+
+.wm-title-sub {
+  fill: var(--wm-ink-faint);
+  font-size: 14px;
+  font-style: italic;
+  letter-spacing: 0.08em;
+}
+
+.wm-flourish {
+  fill: none;
+  stroke: var(--wm-ink-faint);
+  stroke-width: 1;
+}
+
+.wm-compass circle {
+  fill: none;
+  stroke: var(--wm-ink-faint);
+  stroke-width: 1;
+}
+
+.wm-compass-star {
+  fill: var(--wm-parchment);
+  stroke: var(--wm-ink);
+  stroke-width: 0.9;
+}
+
+.wm-compass-north {
+  fill: var(--wm-ink);
+}
+
+.wm-compass text {
+  fill: var(--wm-ink);
+  font-size: 11px;
+  font-style: italic;
+}
+
+/* --- Footsteps -------------------------------------------------------------- */
+
+.wm-print path {
+  fill: var(--wm-ink);
+}
+
+.wm-print.is-walking {
+  animation: wm-step 240ms var(--wm-delay, 0ms) ease-out both;
+}
+
+@keyframes wm-step {
+  from { opacity: 0; }
+}
+
+/* --- Where you are -------------------------------------------------------- */
+
+.wm-here-dot {
+  fill: var(--wm-mark);
+}
+
+.wm-here-ring {
+  fill: none;
+  stroke: var(--wm-mark);
+  stroke-width: 1.2;
+  animation: wm-pulse 2.4s ease-in-out infinite;
+}
+
+@keyframes wm-pulse {
+  50% { opacity: 0.25; stroke-width: 3; }
+}
+
+.wm-here-line {
+  stroke: var(--wm-mark);
+  stroke-width: 1;
+}
+
+.wm-ribbon {
+  fill: var(--wm-parchment);
+  stroke: var(--wm-mark);
+  stroke-width: 1.1;
+}
+
+.wm-ribbon-text {
+  fill: var(--wm-mark);
+  font-size: 10.5px;
+  font-style: italic;
+  font-weight: var(--font-semibold);
+  letter-spacing: 0.04em;
+}
+
+/* --- Revealing and folding ------------------------------------------------ */
+
+/* The ink seeps in, a room at a time, then the title and the footsteps. */
+.wm-view.is-revealing .wm-room {
+  animation: wm-seep 900ms var(--wm-delay, 0ms) ease-out both;
+}
+
+.wm-view.is-revealing .wm-corridors-ink,
+.wm-view.is-revealing .wm-corridors-paper,
+.wm-view.is-revealing .wm-notes,
+.wm-view.is-revealing .wm-compass {
+  animation: wm-seep 900ms 500ms ease-out both;
+}
+
+.wm-view.is-revealing .wm-title {
+  animation: wm-seep 1100ms ease-out both;
+}
+
+.wm-view.is-revealing .wm-here {
+  animation: wm-seep 600ms 1200ms ease-out both;
+}
+
+@keyframes wm-seep {
+  from { opacity: 0; filter: blur(3px); }
+}
+
+.wm-view.is-folding .wm-stage {
+  animation: wm-fade 900ms ease-in both;
+}
+
+@keyframes wm-fade {
+  to { opacity: 0; filter: blur(4px); }
+}
+
+.wm-view.wm-still .wm-here-ring {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wm-view *,
+  .wm-view {
+    animation: none;
+  }
+}
+
+/* --- Support line at the top of the settings ------------------------------ */
+
+.setting-item.wm-support {
+  margin-block-end: 0.75rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-m);
+}
+
+/* Buy Me a Coffee's own yellow, so the button is recognisable. */
+.wm-coffee {
+  flex-shrink: 0;
+  padding: 0.4rem 0.9rem;
+  border-radius: var(--radius-s);
+  background-color: #ffdd00;
+  color: #000000;
+  font-weight: var(--font-semibold);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.wm-coffee:hover {
+  background-color: #f5d200;
+  color: #000000;
+}
