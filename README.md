@@ -4,6 +4,8 @@ A parchment map of your vault for [Obsidian](https://obsidian.md), with ink foot
 
 Open the map and it's blank. Speak the opening words, and the ink seeps in: your folders appear as rooms joined by corridors, your notes as marks inside them, and a trail of footsteps shows everywhere you've been today. A ribbon with your name marks where you are now.
 
+![The map of a vault, with footsteps leading to where you are](./images/map.png)
+
 Wanderer's Map is free and always will be. If it has made your vault a nicer place to think, you can [buy me a coffee](https://buymeacoffee.com/kaveeshaonobsidian). It helps me keep it working as Obsidian changes, and make the next thing.
 
 <a href="https://www.buymeacoffee.com/kaveeshaonobsidian"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me a Coffee" width="217" height="60"></a>
@@ -12,12 +14,15 @@ Wanderer's Map is free and always will be. If it has made your vault a nicer pla
 
 1. **Open the map** from the ribbon, or run **Open the map** from the command palette.
 2. **Speak the opening words.** The parchment stays blank until you type them. By default they're *Show me where I have wandered*. Capitals and punctuation don't matter, and you can choose your own words in settings.
+
+   ![The blank parchment, waiting for the opening words](./images/opening-words.png)
+
 3. **Read the map.**
    - Each top-level folder is a room. Notes at the root of your vault are in the Entrance Hall.
    - Each note is a mark inside its room. Hover a mark to see its name, and click it to open the note.
    - Corridors join the rooms.
 4. **Wander.** Every note you open leaves footsteps on the map, walking from the last note to this one, through the corridors when you change rooms. Older steps fade. Your name follows you.
-5. **Fold it away.** Type the closing words in the bar at the bottom (by default *Wander no more*), click the fold button, or run **Fold the map**.
+5. **Fold it away.** Type the closing words in the bar in the bottom-right corner (by default *Wander no more*), click the fold button, or run **Fold the map**.
 
 Scroll to zoom, and drag to move around the map.
 

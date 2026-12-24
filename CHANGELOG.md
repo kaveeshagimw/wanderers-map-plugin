@@ -4,7 +4,7 @@ All notable changes to Wanderer's Map are recorded here. Versions follow
 [semantic versioning](https://semver.org); each version is a git tag and a
 GitHub release.
 
-## Unreleased — 1.0.0
+## 1.0.0 — 2026-12-25
 
 First version.
 
