@@ -1,6 +1,6 @@
 {
   "name": "wanderers-map",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "A parchment map of your vault that shows your footsteps, for Obsidian.",
   "main": "main.js",
   "private": true,

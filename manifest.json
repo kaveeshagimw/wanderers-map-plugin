@@ -1,7 +1,7 @@
 {
   "id": "wanderers-map",
   "name": "Wanderers Map",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "minAppVersion": "1.13.0",
   "description": "A parchment map of your vault, with ink footsteps that follow you from note to note. Speak the opening words to reveal it.",
   "author": "Kaveesha",
