@@ -1,4 +1,4 @@
-# Wanderer's Map
+# Wanderers Map
 
 A parchment map of your vault for [Obsidian](https://obsidian.md), with ink footsteps that follow you from note to note.
 
@@ -6,7 +6,7 @@ Open the map and it's blank. Speak the opening words, and the ink seeps in: your
 
 ![The map of a vault, with footsteps leading to where you are](./images/map.png)
 
-Wanderer's Map is free and always will be. If it has made your vault a nicer place to think, you can [buy me a coffee](https://buymeacoffee.com/kaveeshaonobsidian). It helps me keep it working as Obsidian changes, and make the next thing.
+Wanderers Map is free and always will be. If it has made your vault a nicer place to think, you can [buy me a coffee](https://buymeacoffee.com/kaveeshaonobsidian). It helps me keep it working as Obsidian changes, and make the next thing.
 
 <a href="https://www.buymeacoffee.com/kaveeshaonobsidian"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me a Coffee" width="217" height="60"></a>
 
@@ -42,9 +42,9 @@ Scroll to zoom, and drag to move around the map.
 - **Folders to leave off the map:** they get no room, and no footsteps are kept for them.
 - **Animate the map:** the seeping ink and the walking footsteps. Always off when your system asks for reduced motion.
 
-## What Wanderer's Map keeps
+## What Wanderers Map keeps
 
-To draw the rooms, Wanderer's Map lists the notes in your vault. It doesn't read what's in them. To draw your footsteps, it remembers which notes you opened and when, for the last seven days at most, in its own settings file inside your vault. Nothing leaves your device: it makes no network requests.
+To draw the rooms, Wanderers Map lists the notes in your vault. It doesn't read what's in them. To draw your footsteps, it remembers which notes you opened and when, for the last seven days at most, in its own settings file inside your vault. Nothing leaves your device: it makes no network requests.
 
 The opening words are part of the fun, not a lock. Anyone who can open your vault can open the map.
 
@@ -66,13 +66,13 @@ The view has `.wm-view`, with `.is-revealed`, `.is-revealing` and `.is-folding` 
 
 ## Installing
 
-Wanderer's Map isn't in the community plugin directory yet. Until it is, you can install it by hand:
+Wanderers Map isn't in the community plugin directory yet. Until it is, you can install it by hand:
 
 1. Download `main.js`, `manifest.json` and `styles.css` from the [latest release](https://github.com/kaveeshagimw/wanderers-map-plugin/releases/latest).
 2. Put them in a folder called `wanderers-map` inside your vault's `.obsidian/plugins` folder.
-3. Reload Obsidian, then turn on Wanderer's Map under **Settings → Community plugins**.
+3. Reload Obsidian, then turn on Wanderers Map under **Settings → Community plugins**.
 
-Wanderer's Map needs Obsidian 1.13 or later.
+Wanderers Map needs Obsidian 1.13 or later.
 
 ## Building
 

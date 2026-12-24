@@ -43,7 +43,7 @@ export default class WanderersMapPlugin extends Plugin {
     this.registerView(VIEW_TYPE, (leaf) => new MapView(leaf, this));
     this.addSettingTab(new MapSettingTab(this.app, this));
 
-    this.addRibbonIcon("map", "Open the Wanderer's Map", () => void this.openMap());
+    this.addRibbonIcon("map", "Open the map", () => void this.openMap());
 
     this.addCommand({
       id: "open-map",

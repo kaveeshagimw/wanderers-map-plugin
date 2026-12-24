@@ -66,7 +66,7 @@ export class MapView extends ItemView {
   }
 
   getDisplayText(): string {
-    return "Wanderer's Map";
+    return "Wanderers Map";
   }
 
   getIcon(): string {

@@ -39,8 +39,8 @@ export class MapSettingTab extends PluginSettingTab {
   getSettingDefinitions(): SettingDefinitionItem<SettingKey>[] {
     return [
       {
-        name: "Support Wanderer's Map",
-        desc: "Wanderer's Map is free and always will be. If it has made your vault a nicer place, you can support it.",
+        name: "Support Wanderers Map",
+        desc: "Wanderers Map is free and always will be. If it has made your vault a nicer place, you can support it.",
         searchable: false,
         render: (setting) => {
           setting.settingEl.addClass("wm-support");

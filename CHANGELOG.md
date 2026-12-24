@@ -1,8 +1,14 @@
 # Changelog
 
-All notable changes to Wanderer's Map are recorded here. Versions follow
+All notable changes to Wanderers Map are recorded here. Versions follow
 [semantic versioning](https://semver.org); each version is a git tag and a
 GitHub release.
+
+## 1.0.1 — 2026-12-25
+
+- Renamed to Wanderers Map: the community directory doesn't allow
+  apostrophes in plugin names. The title drawn on the map is unchanged.
+- The ribbon button's tooltip is now "Open the map", like the command.
 
 ## 1.0.0 — 2026-12-25
 
